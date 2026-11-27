@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мои футболисты</title>
+    <style>
+        body { font-family: Arial; background: #e9f5e9; padding: 20px; }
+        .card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-left: 5px solid #28a745; }
+        h1 { color: #1e7e34; }
+        .star { color: gold; font-size: 1.2em; }
+        .goals { font-weight: bold; color: #d9534f; }
+    </style>
+</head>
+<body>
+    <h1>Таблица футболистов</h1>
+    
+    {% for player in footballers %}
+        <div class="card">
+            <h3>
+                <a href="{% url 'footballers:detail' player.id %}">{{ player.name }}</a>
+                {% if player.is_favorite %}<span class="star">★</span>{% endif %}
+            </h3>
+            <p><strong>Клуб:</strong> {{ player.club }} | <strong>Позиция:</strong> {{ player.position }}</p>
+            <p><strong>Голы:</strong> <span class="goals">{{ player.goals }}</span></p>
+        </div>
+    {% empty %}
+        <p>Пока никого нет. Добавьте через <a href="/admin/">админку</a>.</p>
+    {% endfor %}
+</body>
+</html>

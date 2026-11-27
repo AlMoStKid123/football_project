@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ footballer.name }}</title></head>
+<body>
+    <h1>{{ footballer.name }}</h1>
+    <ul>
+        <li><strong>Клуб:</strong> {{ footballer.club }}</li>
+        <li><strong>Позиция:</strong> {{ footballer.position }}</li>
+        <li><strong>Голы:</strong> {{ footballer.goals }}</li>
+        <li><strong>В избранном:</strong> {% if footballer.is_favorite %}Да ⭐{% else %}Нет{% endif %}</li>
+        <li><strong>Добавлен:</strong> {{ footballer.added_at|date:"d M Y" }}</li>
+    </ul>
+    <a href="{% url 'footballers:index' %}">Назад к списку</a>
+</body>
+</html>
